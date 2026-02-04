@@ -2,6 +2,7 @@
 session_start();
 require_once 'config/Database.php';
 require_once 'controllers/LoginController.php';
+require_once 'controllers/DashboardController.php';
 
 // Obtener el controlador y acción desde la URL
 $controllerName = isset($_GET['controller']) ? $_GET['controller'] : 'login';
@@ -13,8 +14,10 @@ $db = Database::conectar();
 // Determinar qué controlador instanciar BASADO EN EL NOMBRE
 switch ($controllerName) {
     case 'login':
-        require_once 'controllers/LoginController.php';
         $controller = new LoginController($db);
+        break;
+    case 'dashboard':
+        $controller = new DashboardController($db);
         break;
     default:
         // Por defecto, usar LoginController

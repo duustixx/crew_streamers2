@@ -1,0 +1,239 @@
+/* HEADER DEL DASHBOARD */
+.dashboard-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.user-greeting h1 {
+    font-size: 1.6em;
+    margin-bottom: 3px;
+}
+
+.user-greeting p {
+    opacity: 0.9;
+    font-size: 0.9em;
+}
+
+.logout-link {
+    background: white;
+    color: #667eea;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.logout-link:hover {
+    background: #f8f9fa;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* CONTENIDO PRINCIPAL */
+.dashboard-content {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* SECCIÓN DESTACADO */
+.featured-section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    color: #444;
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #667eea;
+    display: inline-block;
+}
+
+.featured-streamer {
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.featured-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.featured-info h3 {
+    color: #333;
+    margin-bottom: 5px;
+    font-size: 1.2em;
+}
+
+.featured-realname {
+    color: #666;
+    font-size: 0.95em;
+    margin-bottom: 5px;
+}
+
+.featured-followers {
+    color: #667eea;
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+/* LISTA DE STREAMERS */
+.streamers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.streamer-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 18px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.streamer-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border-color: #667eea;
+}
+
+.streamer-card.featured {
+    border-color: #ffd700;
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+}
+
+.featured-badge {
+    position: absolute;
+    top: -10px;
+    right: 15px;
+    background: #ffd700;
+    color: #333;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.streamer-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.streamer-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.streamer-username {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.streamer-handle {
+    color: #777;
+    font-size: 0.85em;
+}
+
+.streamer-details {
+    margin-bottom: 15px;
+}
+
+.streamer-details p {
+    margin-bottom: 5px;
+    color: #555;
+    font-size: 0.95em;
+}
+
+.streamer-followers {
+    color: #667eea;
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+/* BOTONES */
+.feature-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.feature-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.feature-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.feature-btn:disabled:hover {
+    opacity: 1;
+    transform: none;
+}
+
+/* MENSAJE SIN STREAMERS */
+.no-streamers {
+    text-align: center;
+    padding: 40px;
+    color: #888;
+    background: white;
+    border-radius: 10px;
+    border: 2px dashed #ddd;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        padding: 15px;
+    }
+    
+    .streamers-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .featured-streamer {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .dashboard-content {
+        padding: 15px;
+    }
+}

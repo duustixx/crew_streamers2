@@ -1,39 +1,48 @@
 <?php
 
 class Streamer {
-    private $db;
+    private PDO $db;
 
-    public function __construct() {
-        $this->db = Database::conectar();
+    public function __construct(PDO $db) {
+        $this->db = $db;
     }
 
-    //Obtener todos los streamers que hay pero primero los destacados y después ordenados por número de followers
+    // Obtener todos los streamers
     public function getAll() {
-        $sql = "SELECT * FROM streamers ORDER BY destacado DESC, followers DESC";
+        $sql = "SELECT * FROM streamers ORDER BY destacado DESC, username ASC";
         $stmt = $this->db->query($sql);
         return $stmt->fetchAll();
     }
 
-    //Busca y devuelve el streamer que está destacado
+    // Obtener streamer destacado
     public function getFeatured() {
         $sql = "SELECT * FROM streamers WHERE destacado = 1 LIMIT 1";
         $stmt = $this->db->query($sql);
         return $stmt->fetch();
     }
 
-    //Quita el destacado a todos los streamers que lo tienen
+    // Quitar destacado de todos
     public function removeAllFeatured() {
-        $sql = "UPDATE streamers SET destacado = 0 WHERE destacado = 1";
-        $stmt = $this->db->prepare($sql);
-        return $stmt->execute();
+        $sql = "UPDATE streamers SET destacado = 0";
+        return $this->db->exec($sql);
     }
 
-    //Ponerle el destacado a un streamer
+    // Destacar un streamer específico
     public function setFeatured($id) {
+        // 1. Quitar destacado a todos
         $this->removeAllFeatured();
-
+        
+        // 2. Destacar el nuevo
         $sql = "UPDATE streamers SET destacado = 1 WHERE id = :id";
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([':id' => $id]);
+    }
+
+    // Obtener un streamer por ID
+    public function getById($id) {
+        $sql = "SELECT * FROM streamers WHERE id = :id";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch();
     }
 }

@@ -29,4 +29,12 @@ class User {
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([':id' => $id]);
     }
+
+    // NUEVO: Para obtener datos del usuario actual
+    public function getCurrentUserData($username) {
+        $sql = "SELECT * FROM usuarios WHERE username = :username";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':username' => $username]);
+        return $stmt->fetch();
+    }
 }
