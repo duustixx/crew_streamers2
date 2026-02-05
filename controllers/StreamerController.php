@@ -3,9 +3,7 @@ require_once 'models/Streamer.php';
 require_once 'models/User.php';
 require_once 'views/DashboardView.php';
 
-
-
-class DashboardController {
+class StreamerController {
     private DashboardView $view;
     private Streamer $streamerModel;
     private User $userModel;
@@ -16,14 +14,34 @@ class DashboardController {
         $this->userModel = new User($db);
     }
 
-    public function index() {
+    /**
+     * Procesa las acciones relacionadas con streamers
+     */
+    public function processRequest($action) {
+        switch ($action) {
+            case 'showDashboard':
+                $this->showDashboard();
+                break;
+            case 'feature':
+                $this->feature();
+                break;
+            case 'list':
+                $this->listStreamers();
+                break;
+            default:
+                $this->showDashboard();
+        }
+    }
+
+    // Mostrar dashboard
+    public function showDashboard() {
         // Verificar sesión
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
 
         if (!isset($_SESSION['user'])) {
-            header('Location: index.php?controller=login&action=loginForm');
+            header('Location: index.php?controller=user&action=showLogin');
             exit();
         }
 
@@ -31,7 +49,7 @@ class DashboardController {
         $username = $_SESSION['user']['username'];
         $userData = $this->userModel->getCurrentUserData($username);
 
-        // Obtener los streamers
+        // Obtener streamers
         $streamers = $this->streamerModel->getAll();
         $featuredStreamer = $this->streamerModel->getFeatured();
 
@@ -46,7 +64,7 @@ class DashboardController {
         $this->view->display('views/dashboard.php', $data);
     }
 
-    // Destacar un streamer - ⚠️ CORREGIDO: SIN PARÁMETRO
+    // Destacar un streamer
     public function feature() {
         // Verificar sesión
         if (session_status() === PHP_SESSION_NONE) {
@@ -54,21 +72,33 @@ class DashboardController {
         }
 
         if (!isset($_SESSION['user'])) {
-            header('Location: index.php?controller=login&action=loginForm');
+            header('Location: index.php?controller=user&action=showLogin');
             exit();
         }
 
-        // Solo procesar si es POST y tiene streamer_id
+        // Solo procesar si es POST
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['streamer_id'])) {
             $streamerId = intval($_POST['streamer_id']);
-            
-            // Actualizar destacado
             $this->streamerModel->setFeatured($streamerId);
         }
 
         // Redirigir al dashboard
-        header('Location: index.php?controller=dashboard&action=index');
+        header('Location: index.php?controller=streamer&action=showDashboard');
         exit();
     }
+
+    // Listar streamers (para API o futuro uso)
+    public function listStreamers() {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (!isset($_SESSION['user'])) {
+            return ['error' => 'No autorizado'];
+        }
+
+        $streamers = $this->streamerModel->getAll();
+        return $streamers;
+    }
 }
- ?>
+?>

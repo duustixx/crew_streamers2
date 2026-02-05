@@ -18,7 +18,7 @@
             </div>
         <?php endif; ?>
         
-        <form method="POST" action="index.php?controller=login&action=check" class="login-form">
+        <form method="POST" action="index.php?controller=user&action=processLogin">
             <input type="text" name="username" placeholder="Usuario" required>
             <button type="submit" class="btn btn-primary">Entrar / Crear Usuario</button>
         </form>

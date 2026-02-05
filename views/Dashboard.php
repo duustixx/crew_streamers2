@@ -13,7 +13,7 @@
             <h1>👋 ¡Hola, <?= isset($username) ? htmlspecialchars($username) : 'Usuario' ?>!</h1>
             <p>Bienvenido al dashboard de Crew Streamers</p>
         </div>
-        <a href="index.php?controller=login&action=logout" class="logout-btn">🚪 Cerrar Sesión</a>
+        <a href="index.php?controller=user&action=logout" class="logout-link">🚪 Cerrar Sesión</a>
     </header>
     
     <div class="container">
@@ -22,7 +22,7 @@
         <section class="featured-section">
             <h2>⭐ STREAMER DESTACADO</h2>
             <div class="featured-card">
-                <img src="<?= htmlspecialchars($featuredStreamer['avatar'] ?? 'https://via.placeholder.com/80?text=STREAMER') ?>" 
+                <img src="<?= htmlspecialchars($featuredStreamer['avatar'] ?? 'images/default.png') ?>" 
                      alt="<?= htmlspecialchars($featuredStreamer['username'] ?? 'Streamer') ?>"
                      class="avatar">
                 <div class="streamer-info">
@@ -64,7 +64,7 @@
                         <p class="followers">👥 <?= number_format($streamer['followers']) ?> followers</p>
                         
                         <?php if (!$streamer['destacado']): ?>
-                            <form method="POST" action="index.php?controller=dashboard&action=feature">
+                           <form method="POST" action="index.php?controller=streamer&action=feature">
                                 <input type="hidden" name="streamer_id" value="<?= $streamer['id'] ?>">
                                 <button type="submit" class="feature-btn">⭐ Destacar este streamer</button>
                             </form>
